@@ -1,0 +1,50 @@
+[
+  {
+    "method": "rule_based",
+    "n_groups": 20,
+    "group_consistency_rate": 0.6,
+    "field_consistency_rate": {
+      "event_type": 0.75,
+      "direction": 0.75,
+      "magnitude": 0.8
+    },
+    "direction_accuracy_original": 0.6,
+    "direction_accuracy_paraphrase": 0.4
+  },
+  {
+    "method": "sentiment",
+    "n_groups": 20,
+    "group_consistency_rate": 0.4,
+    "field_consistency_rate": {
+      "event_type": 1.0,
+      "direction": 0.4,
+      "magnitude": 1.0
+    },
+    "direction_accuracy_original": 0.3,
+    "direction_accuracy_paraphrase": 0.275
+  },
+  {
+    "method": "zero_shot",
+    "n_groups": 20,
+    "group_consistency_rate": 0.95,
+    "field_consistency_rate": {
+      "event_type": 1.0,
+      "direction": 1.0,
+      "magnitude": 0.95
+    },
+    "direction_accuracy_original": 0.95,
+    "direction_accuracy_paraphrase": 0.95
+  },
+  {
+    "method": "few_shot",
+    "n_groups": 20,
+    "group_consistency_rate": 0.95,
+    "field_consistency_rate": {
+      "event_type": 1.0,
+      "direction": 1.0,
+      "magnitude": 0.95
+    },
+    "direction_accuracy_original": 0.95,
+    "direction_accuracy_paraphrase": 0.95
+  }
+]

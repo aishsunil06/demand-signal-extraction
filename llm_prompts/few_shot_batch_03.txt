@@ -1,0 +1,50 @@
+You extract a structured demand-signal record from a short piece of text
+(a news snippet, headline, or product review).
+
+Return exactly one JSON object with these fields, and nothing else:
+
+- "entity": string or null. The specific product/thing the text is about. Use null if no specific product is named.
+- "event_type": one of ['promotion', 'shortage', 'product_launch', 'weather', 'trend', 'review', 'other'].
+- "direction": one of ['increase', 'decrease', 'neutral', 'unclear']. This is the ACTUAL demand direction implied by the text, not just the sentiment of the words used. Watch for negation ("did NOT increase" is neutral/unclear, not increase) and sarcasm (judge the real claim being made, not the tone).
+- "magnitude": one of ['none', 'low', 'medium', 'high', 'explicit_numeric']. Use "none" if the text gives no size cue at all. Use "explicit_numeric" ONLY if the text states an actual number (percentage, dollar amount, multiplier like "tripled"). Do NOT invent a number the text doesn't state -- if there's a magnitude cue but no number, use "low"/"medium"/"high" instead.
+- "numeric_magnitude": a number, or null. Only non-null when magnitude is "explicit_numeric". Use the number as stated (percentages as e.g. 25 for "25%", multipliers as a ratio e.g. 3 for "tripled").
+- "evidence_span": the exact, verbatim substring of the input text that most directly supports your direction/event_type answer. It MUST be a real substring copied from the input -- do not paraphrase or invent it. Use "" only if there is truly no supporting text (e.g. the text names no signal at all).
+- "confidence": a number between 0.0 and 1.0 reflecting how confident you are in this record.
+
+Respond with raw JSON only. No markdown code fences, no explanation, no text before or after the JSON object.
+
+You will be given a NUMBERED LIST of separate texts. Return a single JSON ARRAY with exactly one JSON object per input text, in the same order, and include an "id" field in each object copied exactly from the input list (e.g. "ex_0007"). Do not merge, skip, or reorder items. Output ONLY the JSON array, no markdown fences, no commentary.
+
+Examples of correctly labeled single texts (for calibration only, not part of the batch):
+
+Text: "Stanley tumblers are sold out at every Target within 50 miles, employees say restocks sell out within the hour."
+JSON: {"entity": "Stanley tumblers", "event_type": "shortage", "direction": "increase", "magnitude": "high", "numeric_magnitude": null, "evidence_span": "sold out at every Target within 50 miles", "confidence": 0.9}
+
+Text: "Demand for the tablet did NOT increase after the price cut, contrary to what the company expected."
+JSON: {"entity": "tablet", "event_type": "promotion", "direction": "neutral", "magnitude": "none", "numeric_magnitude": null, "evidence_span": "did NOT increase after the price cut", "confidence": 0.85}
+
+Text: "Target is offering 30% off all patio furniture this weekend only."
+JSON: {"entity": "patio furniture", "event_type": "promotion", "direction": "increase", "magnitude": "explicit_numeric", "numeric_magnitude": 30, "evidence_span": "30% off all patio furniture", "confidence": 0.9}
+
+Text: "The report mentions three unrelated products but says nothing about how well any of them are selling."
+JSON: {"entity": null, "event_type": "other", "direction": "unclear", "magnitude": "none", "numeric_magnitude": null, "evidence_span": "", "confidence": 0.7}
+
+Now extract records for this batch:
+
+ex_0034: "This coffee maker broke on day one. Sent it back immediately."
+ex_0035: "The retailer quietly discontinued the scent, and now open bottles are reselling online for triple the original price."
+ex_0036: "Buy one get one free on all board games this week only, in-store and online."
+ex_0037: "The airline's new nonstop route to Lisbon sold out its first three flights within a day of going on sale."
+ex_0038: "Home heating oil deliveries are backed up two weeks as the cold snap drags on."
+ex_0039: "This is genuinely the best pair of headphones I've owned, buying a second pair as a gift."
+ex_0040: "Warehouse club says paper towel demand has normalized after last month's brief panic-buying spike."
+ex_0041: "The skincare brand pulled the product from shelves after a wave of allergic-reaction complaints online."
+ex_0042: "Costco's rotisserie chicken price has stayed at $4.99 for over a decade despite inflation."
+ex_0043: "The shoe brand's collab with the designer sold out globally in under four minutes."
+ex_0044: "Local florists say Valentine's Day rose orders are down sharply this year compared to last."
+ex_0045: "This vacuum cleaner lost suction within a month, very disappointed."
+ex_0046: "The grocery chain says demand for plant-based meat alternatives has plateaued after years of growth."
+ex_0047: "Snow shovel sales spiked overnight as the first big storm of the season approaches the Midwest."
+ex_0048: "A factory fire at the supplier has halted shipments of the popular action figure indefinitely."
+ex_0049: "This mattress is amazing, best sleep I've had in years, highly recommend."
+ex_0050: "The department store's spring clearance event cuts prices on winter coats by up to 70%."

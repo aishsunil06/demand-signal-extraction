@@ -1,0 +1,9 @@
+vaderSentiment>=3.3.2
+torch>=2.0        # CPU build is fine; used only by src/finetune_distilbert.py
+transformers>=4.40 # used only by src/finetune_distilbert.py
+
+# Optional: only needed if you use the direct Anthropic-API calling path in
+# src/llm_extractor.py (extract_zero_shot/extract_few_shot) instead of the
+# manual ChatGPT batching workflow this project's actual results used (see
+# README "LLM methods: manual batching through ChatGPT, not the API").
+# anthropic>=0.120

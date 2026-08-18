@@ -1,0 +1,36 @@
+You extract a structured demand-signal record from a short piece of text
+(a news snippet, headline, or product review).
+
+Return exactly one JSON object with these fields, and nothing else:
+
+- "entity": string or null. The specific product/thing the text is about. Use null if no specific product is named.
+- "event_type": one of ['promotion', 'shortage', 'product_launch', 'weather', 'trend', 'review', 'other'].
+- "direction": one of ['increase', 'decrease', 'neutral', 'unclear']. This is the ACTUAL demand direction implied by the text, not just the sentiment of the words used. Watch for negation ("did NOT increase" is neutral/unclear, not increase) and sarcasm (judge the real claim being made, not the tone).
+- "magnitude": one of ['none', 'low', 'medium', 'high', 'explicit_numeric']. Use "none" if the text gives no size cue at all. Use "explicit_numeric" ONLY if the text states an actual number (percentage, dollar amount, multiplier like "tripled"). Do NOT invent a number the text doesn't state -- if there's a magnitude cue but no number, use "low"/"medium"/"high" instead.
+- "numeric_magnitude": a number, or null. Only non-null when magnitude is "explicit_numeric". Use the number as stated (percentages as e.g. 25 for "25%", multipliers as a ratio e.g. 3 for "tripled").
+- "evidence_span": the exact, verbatim substring of the input text that most directly supports your direction/event_type answer. It MUST be a real substring copied from the input -- do not paraphrase or invent it. Use "" only if there is truly no supporting text (e.g. the text names no signal at all).
+- "confidence": a number between 0.0 and 1.0 reflecting how confident you are in this record.
+
+Respond with raw JSON only. No markdown code fences, no explanation, no text before or after the JSON object.
+
+You will be given a NUMBERED LIST of separate texts. Return a single JSON ARRAY with exactly one JSON object per input text, in the same order, and include an "id" field in each object copied exactly from the input list (e.g. "ex_0007"). Do not merge, skip, or reorder items. Output ONLY the JSON array, no markdown fences, no commentary.
+
+Now extract records for this batch:
+
+ex_0000: "Stanley tumblers are sold out at every Target within 50 miles, employees say restocks sell out within the hour."
+ex_0001: "I waited six weeks for my KitchenAid mixer because they were on backorder everywhere."
+ex_0002: "Target is offering 30% off all patio furniture this weekend only."
+ex_0003: "Best Buy slashed prices on last year's PS5 consoles by $100 ahead of the new model launch."
+ex_0004: "Apple unveiled the iPhone 17 today with a redesigned camera system and a new titanium finish."
+ex_0005: "Preorders for the new Nintendo console crashed the retailer's website within minutes of opening."
+ex_0006: "A brutal heat wave across the Southwest has pushed sales of portable air conditioners through the roof."
+ex_0007: "An unusually mild winter in the Northeast has left space heater retailers with shelves full of unsold stock."
+ex_0008: "TikTok users are obsessed with a $12 mini waffle maker, and it's now the top seller in its category."
+ex_0009: "The 'quiet luxury' aesthetic is fading fast on fashion TikTok, and resale prices for the logo-heavy bags it replaced are creeping back up."
+ex_0010: "This blender stopped working after two weeks. Total waste of money, do not buy."
+ex_0011: "Absolutely love these running shoes, ordering a second pair in a different color right now."
+ex_0012: "Costco is rationing bottled water purchases to two cases per household ahead of the storm."
+ex_0013: "A viral celebrity endorsement sent this skincare serum's sales up 400% in a single week, according to the brand."
+ex_0014: "The airline is cutting fares on transatlantic routes by as much as 40% for the fall shoulder season."
+ex_0015: "Egg prices have doubled since the outbreak, and some grocery chains are limiting purchases to one carton per customer."
+ex_0016: "Reviewers are calling this the worst laptop the company has ever shipped, citing constant crashes."

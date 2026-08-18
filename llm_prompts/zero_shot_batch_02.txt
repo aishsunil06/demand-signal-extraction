@@ -1,0 +1,36 @@
+You extract a structured demand-signal record from a short piece of text
+(a news snippet, headline, or product review).
+
+Return exactly one JSON object with these fields, and nothing else:
+
+- "entity": string or null. The specific product/thing the text is about. Use null if no specific product is named.
+- "event_type": one of ['promotion', 'shortage', 'product_launch', 'weather', 'trend', 'review', 'other'].
+- "direction": one of ['increase', 'decrease', 'neutral', 'unclear']. This is the ACTUAL demand direction implied by the text, not just the sentiment of the words used. Watch for negation ("did NOT increase" is neutral/unclear, not increase) and sarcasm (judge the real claim being made, not the tone).
+- "magnitude": one of ['none', 'low', 'medium', 'high', 'explicit_numeric']. Use "none" if the text gives no size cue at all. Use "explicit_numeric" ONLY if the text states an actual number (percentage, dollar amount, multiplier like "tripled"). Do NOT invent a number the text doesn't state -- if there's a magnitude cue but no number, use "low"/"medium"/"high" instead.
+- "numeric_magnitude": a number, or null. Only non-null when magnitude is "explicit_numeric". Use the number as stated (percentages as e.g. 25 for "25%", multipliers as a ratio e.g. 3 for "tripled").
+- "evidence_span": the exact, verbatim substring of the input text that most directly supports your direction/event_type answer. It MUST be a real substring copied from the input -- do not paraphrase or invent it. Use "" only if there is truly no supporting text (e.g. the text names no signal at all).
+- "confidence": a number between 0.0 and 1.0 reflecting how confident you are in this record.
+
+Respond with raw JSON only. No markdown code fences, no explanation, no text before or after the JSON object.
+
+You will be given a NUMBERED LIST of separate texts. Return a single JSON ARRAY with exactly one JSON object per input text, in the same order, and include an "id" field in each object copied exactly from the input list (e.g. "ex_0007"). Do not merge, skip, or reorder items. Output ONLY the JSON array, no markdown fences, no commentary.
+
+Now extract records for this batch:
+
+ex_0017: "A recall notice for the stroller has left store shelves nearly empty as the company pulls remaining units."
+ex_0018: "Demand for artificial Christmas trees always spikes in the first two weeks of November."
+ex_0019: "The umbrella stand at the corner store has been empty for three days straight because of the rain."
+ex_0020: "Ford is offering 0% financing for 72 months on all electric trucks through the end of the month."
+ex_0021: "This influencer's cookbook has been the number one bestseller on Amazon for eleven straight weeks."
+ex_0022: "Local hardware stores report generators flying off the shelves as the hurricane approaches the coast."
+ex_0023: "Sunscreen sales usually fall off a cliff the week after Labor Day."
+ex_0024: "The gym said membership sign-ups slowed noticeably after they raised monthly dues."
+ex_0025: "Three stars. Fine for the price, nothing special, works as described."
+ex_0026: "A viral TikTok claiming this vitamin cures insomnia has wiped it off shelves nationwide."
+ex_0027: "The car dealership says used SUVs are sitting on the lot longer than they have in years."
+ex_0028: "Ticket resale prices for the reunion tour have tripled since the band announced only ten cities."
+ex_0029: "I returned this jacket the same day, the sizing runs so small it's unwearable."
+ex_0030: "The bakery says its holiday pie orders are already booked solid through Christmas Eve."
+ex_0031: "A wave of counterfeit reviews artificially inflated this charger's rating before Amazon removed them."
+ex_0032: "The toy company says preorders for the holiday doll line are already outpacing last year's entire season."
+ex_0033: "Local nurseries report a run on tomato seedlings every year as soon as the last frost passes."

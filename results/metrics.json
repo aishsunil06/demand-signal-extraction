@@ -1,0 +1,182 @@
+[
+  {
+    "method": "rule_based",
+    "n": 101,
+    "valid_json_rate": 1.0,
+    "event_type_macro_precision": 0.674,
+    "event_type_macro_recall": 0.586,
+    "event_type_macro_f1": 0.565,
+    "event_type_per_class_f1": {
+      "promotion": 0.488,
+      "shortage": 0.625,
+      "product_launch": 0.75,
+      "weather": 0.7,
+      "trend": 0.167,
+      "review": 0.828,
+      "other": 0.4
+    },
+    "direction_macro_precision": 0.696,
+    "direction_macro_recall": 0.585,
+    "direction_macro_f1": 0.542,
+    "direction_per_class_f1": {
+      "increase": 0.545,
+      "decrease": 0.615,
+      "neutral": 0.818,
+      "unclear": 0.188
+    },
+    "magnitude_macro_precision": 0.514,
+    "magnitude_macro_recall": 0.509,
+    "magnitude_macro_f1": 0.478,
+    "magnitude_per_class_f1": {
+      "none": 0.563,
+      "low": 0.0,
+      "medium": 0.4,
+      "high": 0.571,
+      "explicit_numeric": 0.857
+    },
+    "exact_match_rate": 0.03,
+    "evidence_grounding_accuracy": 1.0,
+    "evidence_grounding_n": 41,
+    "evidence_grounding_not_applicable": 7,
+    "exact_match_by_category": {
+      "real": 0.03,
+      "synthetic": 0.0,
+      "adversarial": 0.1
+    }
+  },
+  {
+    "method": "sentiment",
+    "n": 101,
+    "valid_json_rate": 1.0,
+    "event_type_macro_precision": 0.023,
+    "event_type_macro_recall": 0.143,
+    "event_type_macro_f1": 0.039,
+    "event_type_per_class_f1": {
+      "promotion": 0.0,
+      "shortage": 0.0,
+      "product_launch": 0.0,
+      "weather": 0.0,
+      "trend": 0.0,
+      "review": 0.0,
+      "other": 0.274
+    },
+    "direction_macro_precision": 0.457,
+    "direction_macro_recall": 0.382,
+    "direction_macro_f1": 0.317,
+    "direction_per_class_f1": {
+      "increase": 0.389,
+      "decrease": 0.474,
+      "neutral": 0.151,
+      "unclear": 0.256
+    },
+    "magnitude_macro_precision": 0.044,
+    "magnitude_macro_recall": 0.2,
+    "magnitude_macro_f1": 0.072,
+    "magnitude_per_class_f1": {
+      "none": 0.358,
+      "low": 0.0,
+      "medium": 0.0,
+      "high": 0.0,
+      "explicit_numeric": 0.0
+    },
+    "exact_match_rate": 0.01,
+    "evidence_grounding_accuracy": 1.0,
+    "evidence_grounding_n": 27,
+    "evidence_grounding_not_applicable": 5,
+    "exact_match_by_category": {
+      "real": 0.0,
+      "synthetic": 0.04,
+      "adversarial": 0.0
+    }
+  },
+  {
+    "method": "zero_shot",
+    "n": 101,
+    "valid_json_rate": 1.0,
+    "event_type_macro_precision": 0.874,
+    "event_type_macro_recall": 0.874,
+    "event_type_macro_f1": 0.872,
+    "event_type_per_class_f1": {
+      "promotion": 1.0,
+      "shortage": 0.867,
+      "product_launch": 0.857,
+      "weather": 0.957,
+      "trend": 0.791,
+      "review": 0.941,
+      "other": 0.69
+    },
+    "direction_macro_precision": 0.903,
+    "direction_macro_recall": 0.908,
+    "direction_macro_f1": 0.904,
+    "direction_per_class_f1": {
+      "increase": 0.973,
+      "decrease": 0.98,
+      "neutral": 0.957,
+      "unclear": 0.706
+    },
+    "magnitude_macro_precision": 0.721,
+    "magnitude_macro_recall": 0.653,
+    "magnitude_macro_f1": 0.612,
+    "magnitude_per_class_f1": {
+      "none": 0.87,
+      "low": 0.421,
+      "medium": 0.267,
+      "high": 0.59,
+      "explicit_numeric": 0.913
+    },
+    "exact_match_rate": 0.475,
+    "evidence_grounding_accuracy": 1.0,
+    "evidence_grounding_n": 95,
+    "evidence_grounding_not_applicable": 1,
+    "exact_match_by_category": {
+      "real": 0.409,
+      "synthetic": 0.76,
+      "adversarial": 0.2
+    }
+  },
+  {
+    "method": "few_shot",
+    "n": 101,
+    "valid_json_rate": 1.0,
+    "event_type_macro_precision": 0.884,
+    "event_type_macro_recall": 0.872,
+    "event_type_macro_f1": 0.869,
+    "event_type_per_class_f1": {
+      "promotion": 1.0,
+      "shortage": 0.903,
+      "product_launch": 0.857,
+      "weather": 0.957,
+      "trend": 0.783,
+      "review": 0.941,
+      "other": 0.64
+    },
+    "direction_macro_precision": 0.93,
+    "direction_macro_recall": 0.917,
+    "direction_macro_f1": 0.923,
+    "direction_per_class_f1": {
+      "increase": 0.982,
+      "decrease": 0.98,
+      "neutral": 0.952,
+      "unclear": 0.778
+    },
+    "magnitude_macro_precision": 0.675,
+    "magnitude_macro_recall": 0.607,
+    "magnitude_macro_f1": 0.562,
+    "magnitude_per_class_f1": {
+      "none": 0.927,
+      "low": 0.381,
+      "medium": 0.148,
+      "high": 0.523,
+      "explicit_numeric": 0.833
+    },
+    "exact_match_rate": 0.455,
+    "evidence_grounding_accuracy": 1.0,
+    "evidence_grounding_n": 95,
+    "evidence_grounding_not_applicable": 2,
+    "exact_match_by_category": {
+      "real": 0.379,
+      "synthetic": 0.72,
+      "adversarial": 0.3
+    }
+  }
+]

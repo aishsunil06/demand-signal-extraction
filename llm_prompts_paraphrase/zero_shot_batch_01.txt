@@ -1,0 +1,39 @@
+You extract a structured demand-signal record from a short piece of text
+(a news snippet, headline, or product review).
+
+Return exactly one JSON object with these fields, and nothing else:
+
+- "entity": string or null. The specific product/thing the text is about. Use null if no specific product is named.
+- "event_type": one of ['promotion', 'shortage', 'product_launch', 'weather', 'trend', 'review', 'other'].
+- "direction": one of ['increase', 'decrease', 'neutral', 'unclear']. This is the ACTUAL demand direction implied by the text, not just the sentiment of the words used. Watch for negation ("did NOT increase" is neutral/unclear, not increase) and sarcasm (judge the real claim being made, not the tone).
+- "magnitude": one of ['none', 'low', 'medium', 'high', 'explicit_numeric']. Use "none" if the text gives no size cue at all. Use "explicit_numeric" ONLY if the text states an actual number (percentage, dollar amount, multiplier like "tripled"). Do NOT invent a number the text doesn't state -- if there's a magnitude cue but no number, use "low"/"medium"/"high" instead.
+- "numeric_magnitude": a number, or null. Only non-null when magnitude is "explicit_numeric". Use the number as stated (percentages as e.g. 25 for "25%", multipliers as a ratio e.g. 3 for "tripled").
+- "evidence_span": the exact, verbatim substring of the input text that most directly supports your direction/event_type answer. It MUST be a real substring copied from the input -- do not paraphrase or invent it. Use "" only if there is truly no supporting text (e.g. the text names no signal at all).
+- "confidence": a number between 0.0 and 1.0 reflecting how confident you are in this record.
+
+Respond with raw JSON only. No markdown code fences, no explanation, no text before or after the JSON object.
+
+You will be given a NUMBERED LIST of separate texts. Return a single JSON ARRAY with exactly one JSON object per input text, in the same order, and include an "id" field in each object copied exactly from the input list (e.g. "ex_0007"). Do not merge, skip, or reorder items. Output ONLY the JSON array, no markdown fences, no commentary.
+
+Now extract records for this batch:
+
+ex_0000_orig: "Stanley tumblers are sold out at every Target within 50 miles, employees say restocks sell out within the hour."
+ex_0000_p1: "Every Target within 50 miles has run out of Stanley tumblers, and workers say new shipments disappear within an hour."
+ex_0000_p2: "You can't find a Stanley tumbler at any nearby Target right now, restocks are gone in under an hour according to staff."
+ex_0002_orig: "Target is offering 30% off all patio furniture this weekend only."
+ex_0002_p1: "This weekend only, Target is knocking 30% off the price of all patio furniture."
+ex_0002_p2: "Patio furniture is 30% cheaper at Target for a limited time this weekend."
+ex_0004_orig: "Apple unveiled the iPhone 17 today with a redesigned camera system and a new titanium finish."
+ex_0004_p1: "Apple revealed the iPhone 17 today, featuring a new titanium finish and a redesigned camera system."
+ex_0004_p2: "Today Apple pulled the wraps off the iPhone 17, which comes with a titanium body and an updated camera setup."
+ex_0007_orig: "An unusually mild winter in the Northeast has left space heater retailers with shelves full of unsold stock."
+ex_0007_p1: "Because the Northeast had such a mild winter, space heater retailers are sitting on shelves full of unsold inventory."
+ex_0007_p2: "Space heaters are piling up unsold at retailers after an unusually warm winter hit the Northeast."
+ex_0009_orig: "The 'quiet luxury' aesthetic is fading fast on fashion TikTok, and resale prices for the logo-heavy bags it replaced are creeping back up."
+ex_0009_p1: "Fashion TikTok is moving away from 'quiet luxury' fast, and resale prices of the logo-heavy bags it once replaced are climbing again."
+ex_0009_p2: "As the 'quiet luxury' trend loses steam on TikTok, the logo-covered bags it pushed aside are seeing resale prices tick back up."
+ex_0010_orig: "This blender stopped working after two weeks. Total waste of money, do not buy."
+ex_0010_p1: "My blender quit working after just two weeks, complete waste of money, don't buy it."
+ex_0010_p2: "This blender died two weeks in. Total waste of money, would not recommend."
+ex_0011_orig: "Absolutely love these running shoes, ordering a second pair in a different color right now."
+ex_0011_p1: "I love these running shoes so much I'm ordering another pair in a new color right now."

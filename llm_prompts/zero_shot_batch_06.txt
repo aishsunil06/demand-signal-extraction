@@ -1,0 +1,35 @@
+You extract a structured demand-signal record from a short piece of text
+(a news snippet, headline, or product review).
+
+Return exactly one JSON object with these fields, and nothing else:
+
+- "entity": string or null. The specific product/thing the text is about. Use null if no specific product is named.
+- "event_type": one of ['promotion', 'shortage', 'product_launch', 'weather', 'trend', 'review', 'other'].
+- "direction": one of ['increase', 'decrease', 'neutral', 'unclear']. This is the ACTUAL demand direction implied by the text, not just the sentiment of the words used. Watch for negation ("did NOT increase" is neutral/unclear, not increase) and sarcasm (judge the real claim being made, not the tone).
+- "magnitude": one of ['none', 'low', 'medium', 'high', 'explicit_numeric']. Use "none" if the text gives no size cue at all. Use "explicit_numeric" ONLY if the text states an actual number (percentage, dollar amount, multiplier like "tripled"). Do NOT invent a number the text doesn't state -- if there's a magnitude cue but no number, use "low"/"medium"/"high" instead.
+- "numeric_magnitude": a number, or null. Only non-null when magnitude is "explicit_numeric". Use the number as stated (percentages as e.g. 25 for "25%", multipliers as a ratio e.g. 3 for "tripled").
+- "evidence_span": the exact, verbatim substring of the input text that most directly supports your direction/event_type answer. It MUST be a real substring copied from the input -- do not paraphrase or invent it. Use "" only if there is truly no supporting text (e.g. the text names no signal at all).
+- "confidence": a number between 0.0 and 1.0 reflecting how confident you are in this record.
+
+Respond with raw JSON only. No markdown code fences, no explanation, no text before or after the JSON object.
+
+You will be given a NUMBERED LIST of separate texts. Return a single JSON ARRAY with exactly one JSON object per input text, in the same order, and include an "id" field in each object copied exactly from the input list (e.g. "ex_0007"). Do not merge, skip, or reorder items. Output ONLY the JSON array, no markdown fences, no commentary.
+
+Now extract records for this batch:
+
+ex_0085: "A cold snap this week caused a small uptick in demand for hiking boots."
+ex_0086: "The store reported a 50% increase in umbrella sales during last week's rainstorm."
+ex_0087: "There is no mention of any product, price, or event in this sentence."
+ex_0088: "Bicycle sales fell by exactly 10% last quarter according to the manufacturer's report."
+ex_0089: "The candle shop's new scent launched to no measurable change in weekly sales."
+ex_0090: "Grocery stores are limiting flour purchases to two bags per customer due to a shortage."
+ex_0091: "Demand for the tablet did NOT increase after the price cut, contrary to what the company expected."
+ex_0092: "Oh sure, because THIS is exactly the umbrella everyone's been dying to buy in a drought. Sitting on shelves for months."
+ex_0093: "It's not that people don't want the product, it's that nobody can find it anywhere right now."
+ex_0094: "The report mentions three unrelated products but says nothing about how well any of them are selling."
+ex_0095: "Sales weren't down, exactly, they just weren't up either, roughly the same as last quarter."
+ex_0096: "Wow, another 'limited edition' drop that definitely isn't just leftover inventory they couldn't move."
+ex_0097: "You'd think after the recall nobody would want these car seats anymore, but preorders for the replacement model are already sold out."
+ex_0098: "The article discusses inflation trends broadly without naming any specific product or brand."
+ex_0099: "Nobody is NOT buying these, if that makes sense, it's just that the shelves keep emptying out."
+ex_0100: "Sure, sales are 'booming,' if you count going from three units a week to four."

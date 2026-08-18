@@ -6,8 +6,7 @@ news snippets and product reviews. MPCS 53113 mini project.
 
 The two LLM methods (zero-shot and few-shot) are both pure prompting against
 an existing model, GPT-5.6 Sol, via manual batched prompts run through the
-ChatGPT web UI (see "LLM methods" below for why it's manual rather than API
-calls). Separately, the DistilBERT extension (`src/finetune_distilbert.py`)
+ChatGPT web UI (see "LLM methods" below). Separately, the DistilBERT extension (`src/finetune_distilbert.py`)
 fine-tunes a model on the dataset; see "Additional analyses" below.
 
 ## Repo layout

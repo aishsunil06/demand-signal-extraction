@@ -127,7 +127,7 @@ pip install -r requirements.txt
 `rule_based`, `sentiment`, and all the analysis/case-study scripts need no
 API key at all. See below for how the LLM methods were actually run.
 
-## LLM methods: manual batching through ChatGPT, not the API
+## LLM methods: manual batching through ChatGPT
 
 `llm_extractor.py` defines the prompt logic (schema description + few-shot
 examples) once, so it can be sent to a model either by direct API call or by

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  reproduce-results:
+    # The numbers in results/ are the project's findings. This job regenerates
+    # them from the dataset and fails if they have drifted, so the committed
+    # results cannot quietly stop matching the code that produced them.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        # torch and transformers are only needed by the DistilBERT extension,
+        # which is not rerun here. The rule-based and sentiment methods are
+        # the deterministic ones, and so the ones worth gating.
+        run: pip install "vaderSentiment>=3.3.2"
+
+      - name: Re-run the deterministic extractors
+        run: python src/run_extraction.py --methods rule_based sentiment
+
+      - name: Re-score
+        run: python src/evaluate.py
+
+      - name: Results must be unchanged
+        run: python scripts/check_results_unchanged.py
+
+  schema-check:
+    # Every committed prediction must still satisfy the shared record schema.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate every committed prediction file
+        run: python scripts/check_prediction_schema.py
